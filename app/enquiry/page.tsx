@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { CheckCircle2, Send } from "lucide-react";
 import { prisma } from "../../lib/prisma";
@@ -31,6 +31,7 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
       <PageHeader title={tr("enq_title")} sub={tr("enq_sub")} />
+      <div className="mx-auto max-w-2xl px-4 pt-6 sm:px-6"><Link href="/my-enquiries" className="text-sm font-semibold text-[#0d8f82] underline">My enquiries and replies</Link></div>
       <section className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         {sent ? (
           <div className="rounded-3xl bg-white p-8 text-center shadow-lg shadow-slate-200/60 ring-1 ring-slate-100">

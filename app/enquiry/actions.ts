@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { prisma } from "../../lib/prisma";
+import { getSession } from "../../lib/session";
 
 export async function sendEnquiry(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim().slice(0, 100);
@@ -14,6 +15,8 @@ export async function sendEnquiry(formData: FormData) {
   if (!name || !emailOk || message.length < 5) {
     redirect(`/enquiry?error=1${doctorId ? `&doctor=${encodeURIComponent(doctorId)}` : ""}`);
   }
+
+  const session = await getSession();
 
   const doctor = doctorId
     ? await prisma.doctor.findUnique({
@@ -28,6 +31,7 @@ export async function sendEnquiry(formData: FormData) {
       email,
       phone: phone || null,
       message,
+      userId: session?.userId ?? null,
       doctorId: doctor?.id ?? null,
       hospitalId: doctor?.hospitalId ?? null,
     },
