@@ -1,4 +1,5 @@
-﻿import { Suspense } from "react";
+import HomeHighlights from "./components/HomeHighlights";
+import { Suspense } from "react";
 import Features from "./components/Features";
 import Hero from "./components/Hero";
 import Hospitals from "./components/Hospitals";
@@ -17,6 +18,7 @@ export default function Home() {
         <Specialties />
         <Hospitals />
       </Suspense>
-    </main>
+    <HomeHighlights />
+</main>
   );
 }
