@@ -1,3 +1,4 @@
+import BottomNav from "./components/BottomNav";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import "./globals.css";
@@ -26,6 +27,7 @@ export default function RootLayout({
           <Reminders />
         </Suspense>
         {children}
+      <BottomNav />
       </body>
     </html>
   );
