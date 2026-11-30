@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   Inbox,
   MessageCircleQuestion,
 } from "lucide-react";
+import { FileText } from "lucide-react";
 import { getLocale } from "../../lib/i18n";
 import { getSession } from "../../lib/session";
 import { pages14 } from "../../lib/messages/pages14";
@@ -27,7 +28,7 @@ async function Inner() {
           { href: "/schedule", icon: CalendarDays, title: "Today's schedule", text: "See today's patients in time order." },
           { href: "/enquiries", icon: Inbox, title: "Enquiries inbox", text: "Read and reply to patient questions." },
         ]
-      : [];
+      : session ? [{ href: "/my-enquiries", icon: MessageCircleQuestion, title: "My enquiries", text: "See your questions and the replies." }, { href: "/receipts", icon: FileText, title: "My receipts", text: "Download receipts, prescriptions and add to calendar." }] : [];
 
   const Card = ({ c }: { c: (typeof cards)[number] }) => (
     <Link
@@ -57,7 +58,7 @@ async function Inner() {
       {staff.length > 0 && (
         <>
           <h2 className="mt-12 text-2xl font-extrabold text-[#0a1f44]">
-            Staff tools
+            Quick links
           </h2>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {staff.map((c) => (
