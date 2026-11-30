@@ -1,4 +1,5 @@
-﻿import { Suspense } from "react";
+import PrintPageButton from "../components/PrintPageButton";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { FlaskConical } from "lucide-react";
 import { prisma } from "../../lib/prisma";
@@ -137,6 +138,7 @@ export default function LabPage() {
       <Suspense fallback={<p className="px-6 py-10 text-slate-500">Loading...</p>}>
         <Content />
       </Suspense>
-    </main>
+    <div className="mx-auto max-w-7xl px-4 pb-10 print:hidden"><PrintPageButton /></div>
+</main>
   );
 }
