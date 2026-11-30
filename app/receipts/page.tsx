@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BellRing, CalendarPlus, FileText } from "lucide-react";
 import { prisma } from "../../lib/prisma";
@@ -36,6 +36,7 @@ export default async function ReceiptsPage() {
   const appts = await prisma.appointment.findMany({
     where,
     include: {
+      prescription: true,
       patient: { include: { user: true } },
       doctor: { include: { user: true, hospital: true } },
     },
@@ -108,6 +109,7 @@ export default async function ReceiptsPage() {
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
+                    {a.prescription && (<Link href={`/prescription/${a.id}`} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-[#0a6a9a] ring-1 ring-slate-200 hover:bg-slate-50">Prescription</Link>)}
                     {upcoming && (
                       <a
                         href={calUrl(a)}
