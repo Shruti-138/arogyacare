@@ -1,36 +1,49 @@
-import { Suspense } from "react";
+﻿import { Suspense } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   Building2,
   CalendarDays,
+  FileText,
   Inbox,
   MessageCircleQuestion,
 } from "lucide-react";
-import { FileText } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { getLocale } from "../../lib/i18n";
 import { getSession } from "../../lib/session";
 import { pages14 } from "../../lib/messages/pages14";
+import { pages15 } from "../../lib/messages/pages15";
+
+type CardData = { href: string; icon: LucideIcon; title: string; text: string };
 
 async function Inner() {
   const locale = await getLocale();
   const session = await getSession();
   const t = (k: keyof typeof pages14) => pages14[k][locale];
+  const q = (k: keyof typeof pages15) => pages15[k][locale];
 
-  const cards = [
+  const cards: CardData[] = [
     { href: "/enquiry", icon: MessageCircleQuestion, title: t("hl_enq_t"), text: t("hl_enq_d") },
     { href: "/hospitals", icon: Building2, title: t("hl_hosp_t"), text: t("hl_hosp_d") },
   ];
 
-  const staff =
-    session && (session.role === "DOCTOR" || session.role === "ADMIN")
-      ? [
-          { href: "/schedule", icon: CalendarDays, title: "Today's schedule", text: "See today's patients in time order." },
-          { href: "/enquiries", icon: Inbox, title: "Enquiries inbox", text: "Read and reply to patient questions." },
-        ]
-      : session ? [{ href: "/my-enquiries", icon: MessageCircleQuestion, title: "My enquiries", text: "See your questions and the replies." }, { href: "/receipts", icon: FileText, title: "My receipts", text: "Download receipts, prescriptions and add to calendar." }] : [];
+  let extra: CardData[] = [];
+  let extraTitle = "";
+  if (session && (session.role === "DOCTOR" || session.role === "ADMIN")) {
+    extraTitle = q("q_staff");
+    extra = [
+      { href: "/schedule", icon: CalendarDays, title: q("q_sched_t"), text: q("q_sched_d") },
+      { href: "/enquiries", icon: Inbox, title: q("q_inbox_t"), text: q("q_inbox_d") },
+    ];
+  } else if (session) {
+    extraTitle = q("q_links");
+    extra = [
+      { href: "/my-enquiries", icon: MessageCircleQuestion, title: q("q_myenq_t"), text: q("q_myenq_d") },
+      { href: "/receipts", icon: FileText, title: q("q_rec_t"), text: q("q_rec_d") },
+    ];
+  }
 
-  const Card = ({ c }: { c: (typeof cards)[number] }) => (
+  const Card = ({ c }: { c: CardData }) => (
     <Link
       href={c.href}
       className="group rounded-3xl bg-white p-6 shadow-lg shadow-slate-200/60 ring-1 ring-slate-100 transition hover:-translate-y-1 hover:ring-[#0fa596]/40"
@@ -55,13 +68,11 @@ async function Inner() {
         ))}
       </div>
 
-      {staff.length > 0 && (
+      {extra.length > 0 && (
         <>
-          <h2 className="mt-12 text-2xl font-extrabold text-[#0a1f44]">
-            Quick links
-          </h2>
+          <h2 className="mt-12 text-2xl font-extrabold text-[#0a1f44]">{extraTitle}</h2>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {staff.map((c) => (
+            {extra.map((c) => (
               <Card key={c.href} c={c} />
             ))}
           </div>
