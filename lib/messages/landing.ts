@@ -1,4 +1,4 @@
-﻿import type { Msg } from "./common";
+import type { Msg } from "./common";
 
 export const landing = {
   badge: { en: "Your health, our priority", hi: "आपकी सेहत, हमारी प्राथमिकता", pa: "ਤੁਹਾਡੀ ਸਿਹਤ, ਸਾਡੀ ਤਰਜੀਹ" },
@@ -36,9 +36,9 @@ export const landing = {
   },
   q4_title: { en: "Follow-up Care", hi: "फॉलो-अप देखभाल", pa: "ਫਾਲੋ-ਅੱਪ ਦੇਖਭਾਲ" },
   q4_desc: {
-    en: "Get reminders for medicines, appointments and check-ups.",
-    hi: "दवाइयों, अपॉइंटमेंट और चेक-अप के रिमाइंडर पाएँ।",
-    pa: "ਦਵਾਈਆਂ, ਅਪਾਇੰਟਮੈਂਟਾਂ ਅਤੇ ਚੈੱਕ-ਅੱਪ ਲਈ ਰਿਮਾਈਂਡਰ ਪ੍ਰਾਪਤ ਕਰੋ।",
+    en: "Get in-app reminders for your upcoming appointments and add them to your calendar.",
+    hi: "अपने आने वाले अपॉइंटमेंट के लिए ऐप में रिमाइंडर पाएँ और उन्हें कैलेंडर में जोड़ें।",
+    pa: "ਆਪਣੀਆਂ ਆਉਣ ਵਾਲੀਆਂ ਅਪਾਇੰਟਮੈਂਟਾਂ ਲਈ ਐਪ ਵਿੱਚ ਰਿਮਾਈਂਡਰ ਲਓ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਕੈਲੰਡਰ ਵਿੱਚ ਜੋੜੋ।",
   },
 
   trust_title: {
