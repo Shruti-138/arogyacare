@@ -10,6 +10,7 @@ import { pages8 } from "./messages/pages8";
 import { pages9 } from "./messages/pages9";
 import { pages12 } from "./messages/pages12";
 import { pages13 } from "./messages/pages13";
+import { pages16 } from "./messages/pages16";
 import { features2 } from "./messages/features2";
 
 export const LOCALES = [
@@ -34,6 +35,7 @@ const messages = {
   ...pages9,
   ...pages12,
   ...pages13,
+  ...pages16,
   ...features2,
 };
 

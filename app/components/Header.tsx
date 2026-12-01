@@ -22,6 +22,7 @@ export default async function Header() {
   const links = [
     { href: "/doctors", label: t("nav_doctors") },
     { href: "/hospitals", label: t("nav_hospitals") },
+    { href: "/favorites", label: t("nav_favorites") },
     { href: "/enquiry", label: t("nav_enquiry") },
     { href: "/receipts", label: t("nav_receipts") },
   ];
