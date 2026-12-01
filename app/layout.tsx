@@ -6,7 +6,7 @@ import Header from "./components/Header";
 import Reminders from "./components/Reminders";
 
 export const metadata: Metadata = {
-  title: "ArogyaCare",
+  title: { default: "ArogyaCare - Care That Connects", template: "%s | ArogyaCare" },
   description: "Smart Hospital Appointment & Patient Management Platform",
 };
 
