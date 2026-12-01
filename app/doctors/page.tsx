@@ -8,6 +8,8 @@ import { pages10 } from "../../lib/messages/pages10";
 import { pages11 } from "../../lib/messages/pages11";
 import { specialtyNames } from "../../lib/messages/home";
 import DoctorCard from "../components/DoctorCard";
+import FavoriteButton from "../components/FavoriteButton";
+import { getSession } from "../../lib/session";
 
 type SearchParams = Promise<{
   q?: string;
@@ -21,6 +23,9 @@ async function DoctorsContent({ searchParams }: { searchParams: SearchParams }) 
   const spec = (s: string) => specialtyNames[s]?.[locale] ?? s;
 
   const { q, specialty, hospital } = await searchParams;
+  const session = await getSession();
+  const savedRows = session ? await prisma.favorite.findMany({ where: { userId: session.userId }, select: { doctorId: true } }) : [];
+  const savedIds = new Set(savedRows.map((r) => r.doctorId));
   const query = (q ?? "").trim();
 
   const specialtyRows = await prisma.doctor.findMany({
@@ -153,7 +158,7 @@ async function DoctorsContent({ searchParams }: { searchParams: SearchParams }) 
         ) : (
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {doctors.map((d) => (
-              <DoctorCard
+              <div key={d.id} className="relative"><DoctorCard
                 key={d.id}
                 id={d.id}
                 name={d.user.name}
@@ -162,7 +167,7 @@ async function DoctorsContent({ searchParams }: { searchParams: SearchParams }) 
                 yearsText={tr("years")}
                 hospital={`${d.hospital.name}, ${d.hospital.city ?? ""}`}
                 cta={tr("view_book")}
-              />
+              /><FavoriteButton doctorId={d.id} saved={savedIds.has(d.id)} /></div>
             ))}
           </div>
         )}

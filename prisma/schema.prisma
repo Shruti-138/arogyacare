@@ -39,14 +39,15 @@ model Hospital {
 }
 
 model User {
+  favorites    Favorite[]
   enquiries    Enquiry[]
-  id           String    @id @default(cuid())
+  id           String     @id @default(cuid())
   name         String
-  email        String    @unique
+  email        String     @unique
   passwordHash String
-  role         Role      @default(PATIENT)
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  role         Role       @default(PATIENT)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   hospitalId String?
   hospital   Hospital? @relation(fields: [hospitalId], references: [id])
@@ -56,6 +57,7 @@ model User {
 }
 
 model Doctor {
+  favorites       Favorite[]
   enquiries       Enquiry[]
   labReports      LabReport[]
   id              String      @id @default(cuid())
@@ -181,4 +183,17 @@ model Enquiry {
 enum EnquiryStatus {
   NEW
   ANSWERED
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  doctorId String
+  doctor   Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, doctorId])
 }
