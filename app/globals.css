@@ -24,3 +24,13 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Always use the light theme, even when Windows is in dark mode */
+:root {
+  color-scheme: light;
+}
+html,
+body {
+  background: #f8fafc;
+  color: #0f172a;
+}
