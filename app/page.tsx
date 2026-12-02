@@ -18,7 +18,7 @@ export default function Home() {
         <Specialties />
         <Hospitals />
       </Suspense>
-    <HomeHighlights />
+    <div className="bg-gradient-to-b from-[#eaf7f5] to-white"><HomeHighlights /></div>
 </main>
   );
 }
