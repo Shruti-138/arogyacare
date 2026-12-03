@@ -61,7 +61,7 @@ export default async function Header() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo tagline={t("tagline")} />
 
-        <nav className="hidden items-center gap-8 xl:flex">
+        <nav className="hidden items-center gap-5 xl:flex">
           {links.map((l) => (
             <NavLink key={l.href} href={l.href}>
               {l.label}

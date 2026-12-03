@@ -34,3 +34,9 @@ body {
   background: #f8fafc;
   color: #0f172a;
 }
+
+/* Keep header buttons and links on one line */
+header a,
+header button {
+  white-space: nowrap;
+}

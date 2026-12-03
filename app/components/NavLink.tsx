@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,8 +20,8 @@ export default function NavLink({
       href={href}
       className={
         active
-          ? "whitespace-nowrap text-[17px] font-semibold text-[#0d8f82]"
-          : "whitespace-nowrap text-[17px] font-medium text-[#0a1f44] transition hover:text-[#0d8f82]"
+          ? "whitespace-nowrap text-[15px] font-semibold text-[#0d8f82]"
+          : "whitespace-nowrap text-[15px] font-medium text-[#0a1f44] transition hover:text-[#0d8f82]"
       }
     >
       {children}
