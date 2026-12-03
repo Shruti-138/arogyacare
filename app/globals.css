@@ -40,3 +40,23 @@ header a,
 header button {
   white-space: nowrap;
 }
+
+/* Accessibility and polish */
+:focus-visible {
+  outline: 3px solid #0fa596;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+::selection {
+  background: #bfe9e2;
+  color: #0a1f44;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
