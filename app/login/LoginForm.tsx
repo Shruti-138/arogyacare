@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useActionState } from "react";
 import { loginUser, type LoginState } from "./actions";
@@ -13,6 +13,7 @@ export default function LoginForm({
     submitting: string;
     missing: string;
     invalid: string;
+    limited: string;
   };
 }) {
   const [state, formAction, pending] = useActionState<LoginState, FormData>(
@@ -47,7 +48,11 @@ export default function LoginForm({
 
       {state?.error && (
         <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-          {state.error === "missing" ? labels.missing : labels.invalid}
+          {state.error === "missing"
+            ? labels.missing
+            : state.error === "limited"
+              ? labels.limited
+              : labels.invalid}
         </p>
       )}
 

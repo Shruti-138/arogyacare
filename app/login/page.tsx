@@ -1,7 +1,8 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { getLocale } from "../../lib/i18n";
 import { pages3 } from "../../lib/messages/pages3";
+import { limits } from "../../lib/messages/limits";
 import AuthShell from "../components/AuthShell";
 import LoginForm from "./LoginForm";
 
@@ -20,6 +21,7 @@ async function LoginContent() {
           submitting: tr("signing_in"),
           missing: tr("err_missing"),
           invalid: tr("err_invalid"),
+          limited: limits.err_limited[locale],
         }}
       />
       <p className="mt-8 text-sm text-slate-500">
