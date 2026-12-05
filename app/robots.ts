@@ -1,4 +1,4 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -18,6 +18,7 @@ export default function robots(): MetadataRoute.Robots {
         "/receipts",
         "/receipt",
         "/favorites",
+        "/profile",
         "/my-enquiries",
         "/enquiries",
         "/schedule",
