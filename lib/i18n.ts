@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { avail } from "./messages/avail";
 import { common } from "./messages/common";
 import { home } from "./messages/home";
 import { landing } from "./messages/landing";
@@ -24,6 +25,7 @@ export type Locale = (typeof LOCALES)[number]["code"];
 export const LANG_COOKIE = "arogya_lang";
 
 const messages = {
+  ...avail,
   ...common,
   ...home,
   ...landing,

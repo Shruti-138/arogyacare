@@ -44,7 +44,8 @@ export default async function Header() {
   if (user?.role === "DOCTOR") {
     links.push(
       { href: "/dashboard", label: t("nav_dashboard") },
-      { href: "/lab", label: t("nav_lab") }
+      { href: "/lab", label: t("nav_lab") },
+      { href: "/availability", label: t("nav_availability") }
     );
   }
   if (user?.role === "ADMIN") {
