@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
@@ -18,6 +18,7 @@ import { pages4 } from "../../lib/messages/pages4";
 import { pages5 } from "../../lib/messages/pages5";
 import { specialtyNames } from "../../lib/messages/home";
 import PageHeader from "../components/PageHeader";
+import ExportBox from "../components/ExportBox";
 
 function dateOf(d: Date) {
   return d.toLocaleDateString("en-CA", { timeZone: TZ });
@@ -190,6 +191,8 @@ async function AdminDashboard() {
             </tbody>
           </table>
         </div>
+
+        <ExportBox locale={locale} />
 
         <h2 className="mt-12 text-2xl font-extrabold text-[#0a1f44]">
           {tr("recent")}
