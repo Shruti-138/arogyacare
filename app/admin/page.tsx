@@ -18,6 +18,7 @@ import { pages4 } from "../../lib/messages/pages4";
 import { pages5 } from "../../lib/messages/pages5";
 import { specialtyNames } from "../../lib/messages/home";
 import PageHeader from "../components/PageHeader";
+import ManageDoctorsLink from "../components/ManageDoctorsLink";
 import ExportBox from "../components/ExportBox";
 
 function dateOf(d: Date) {
@@ -191,6 +192,8 @@ async function AdminDashboard() {
             </tbody>
           </table>
         </div>
+
+        <div className="mt-8"><ManageDoctorsLink /></div>
 
         <ExportBox locale={locale} />
 

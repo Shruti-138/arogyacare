@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -24,7 +24,7 @@ async function Content() {
       city: true,
       address: true,
       phone: true,
-      doctors: { select: { specialty: true } },
+      doctors: { where: { active: true }, select: { specialty: true } },
     },
     orderBy: { name: "asc" },
   });

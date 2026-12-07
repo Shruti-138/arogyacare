@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { redirect } from "next/navigation";
 import { prisma } from "../../../lib/prisma";
@@ -56,6 +56,8 @@ export async function bookAppointment(
     },
   });
   if (!doctor) return { error: m("e_no_doctor") };
+  const activeRow = await prisma.doctor.findUnique({ where: { id: doctorId }, select: { active: true } });
+  if (!activeRow?.active) return { error: m("e_no_doctor") };
 
   if (!generateSlots(doctor.availabilities, date).includes(time)) {
     return { error: m("e_not_schedule") };

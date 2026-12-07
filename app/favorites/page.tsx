@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Building2, Heart } from "lucide-react";
@@ -15,7 +15,7 @@ async function Content() {
   if (!session) redirect("/login");
 
   const rows = await prisma.favorite.findMany({
-    where: { userId: session.userId },
+    where: { userId: session.userId, doctor: { active: true } },
     select: {
       id: true,
       doctorId: true,

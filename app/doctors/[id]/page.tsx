@@ -55,6 +55,8 @@ async function DoctorDetail({
   });
 
   if (!doctor) notFound();
+  const activeRow = await prisma.doctor.findUnique({ where: { id }, select: { active: true } });
+  if (!activeRow?.active) notFound();
 
   const days = nextDays(14);
   const date = sp.date && days.includes(sp.date) ? sp.date : days[0];

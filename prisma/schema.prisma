@@ -57,6 +57,7 @@ model User {
 }
 
 model Doctor {
+  active          Boolean     @default(true)
   favorites       Favorite[]
   enquiries       Enquiry[]
   labReports      LabReport[]

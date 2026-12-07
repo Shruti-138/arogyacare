@@ -43,7 +43,7 @@ async function DoctorsContent({ searchParams }: { searchParams: SearchParams }) 
     : undefined;
 
   const doctors = await prisma.doctor.findMany({
-    where: {
+    where: { active: true,
       ...(specialty ? { specialty } : {}),
       ...(activeHospital ? { hospitalId: activeHospital.id } : {}),
       ...(query
