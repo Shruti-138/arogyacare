@@ -1,10 +1,11 @@
-﻿"use server";
+"use server";
 
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { prisma } from "../../../../lib/prisma";
 import { getSession } from "../../../../lib/session";
 import { specialtyNames } from "../../../../lib/messages/home";
+import { logAudit } from "../../../../lib/audit";
 
 export type AddDoctorState = {
   error?:
@@ -103,5 +104,11 @@ export async function addDoctor(
     return { error: "failed" };
   }
 
+  await logAudit({
+    actorId: session.userId,
+    hospitalId: admin.hospitalId,
+    action: "DOCTOR_ADDED",
+    details: name + " (" + specialty + ")",
+  });
   redirect("/admin");
 }

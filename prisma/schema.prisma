@@ -26,19 +26,21 @@ enum AppointmentStatus {
 }
 
 model Hospital {
+  auditLogs AuditLog[]
   enquiries Enquiry[]
-  id        String    @id @default(cuid())
+  id        String     @id @default(cuid())
   name      String
   address   String?
   city      String?
   phone     String?
-  createdAt DateTime  @default(now())
+  createdAt DateTime   @default(now())
 
   doctors Doctor[]
   admins  User[]
 }
 
 model User {
+  auditLogs    AuditLog[]
   favorites    Favorite[]
   enquiries    Enquiry[]
   id           String     @id @default(cuid())
@@ -197,4 +199,19 @@ model Favorite {
   doctor   Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
 
   @@unique([userId, doctorId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  action    String
+  details   String?
+
+  actorId String?
+  actor   User?   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  hospitalId String?
+  hospital   Hospital? @relation(fields: [hospitalId], references: [id], onDelete: SetNull)
+
+  @@index([hospitalId, createdAt])
 }
