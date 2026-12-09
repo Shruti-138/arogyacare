@@ -18,6 +18,7 @@ export default function robots(): MetadataRoute.Robots {
         "/receipts",
         "/receipt",
         "/favorites",
+        "/account",
         "/availability",
         "/profile",
         "/my-enquiries",
