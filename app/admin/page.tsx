@@ -20,6 +20,7 @@ import { specialtyNames } from "../../lib/messages/home";
 import PageHeader from "../components/PageHeader";
 import ManageDoctorsLink from "../components/ManageDoctorsLink";
 import ActivityLink from "../components/ActivityLink";
+import ReportsLink from "../components/ReportsLink";
 import ExportBox from "../components/ExportBox";
 
 function dateOf(d: Date) {
@@ -194,7 +195,7 @@ async function AdminDashboard() {
           </table>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3"><ManageDoctorsLink /><ActivityLink /></div>
+        <div className="mt-8 flex flex-wrap gap-3"><ManageDoctorsLink /><ActivityLink /><ReportsLink /></div>
 
         <ExportBox locale={locale} />
 
