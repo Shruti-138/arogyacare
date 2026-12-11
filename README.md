@@ -6,11 +6,27 @@
 
 ## Features
 
-- Patients: find doctors by specialty, book in-person or video appointments, view prescriptions and lab reports
-- Doctors: manage appointments, mark visits completed, write prescriptions, add lab reports
-- Hospital admins: dashboard with totals, add doctors with weekly schedules
-- Three languages: English, Hindi and Punjabi
-- Email notifications for bookings and cancellations
+**Patients**
+- Find doctors by name, specialty and hospital, and browse the hospitals directory
+- Book in-person or video appointments, join the video call from the appointment page, and cancel
+- In-app reminders for appointments in the next 24 hours
+- Save favourite doctors, send enquiries and read the replies
+- Prescriptions, lab reports with Normal, High and Low flags, receipts and printable PDFs
+- Edit your profile and change your password
+
+**Doctors**
+- Dashboard with upcoming and completed appointments
+- Mark visits completed, write prescriptions, add lab reports and answer enquiries
+- Set working days, hours and appointment length
+
+**Hospital admins**
+- Dashboard with totals, add doctors, activate or deactivate doctors
+- Reports with charts, CSV export of appointments and an activity log
+
+**Everyone**
+- English, Hindi and Punjabi
+- Custom 404 and error pages, a back-to-top button and a light theme
+- Login rate limiting, security headers, automatic tests and a GitHub Actions build check
 
 ## Tech stack
 
@@ -35,22 +51,40 @@ Create a `.env` file in the project folder (copy `.env.example` and fill in your
 Open **[http://localhost:3000](http://localhost:3000)** in your browser. This link works on your own computer while `npm run dev` is running.
 ## Pages
 
-These links work on your own computer while `npm run dev` is running.
+These links work on your own computer while `npm run dev` is running. Addresses with `[id]` need a real id, so open them from a link inside the app.
 
-| Page | Who can use it | Link |
-|---|---|---|
-| Home | Everyone | [localhost:3000](http://localhost:3000) |
-| Find a Doctor | Everyone | [localhost:3000/doctors](http://localhost:3000/doctors) |
-| Sign in | Everyone | [localhost:3000/login](http://localhost:3000/login) |
-| Register | New patients | [localhost:3000/register](http://localhost:3000/register) |
-| My appointments | Patients | [localhost:3000/appointments](http://localhost:3000/appointments) |
-| Prescriptions | Patients | [localhost:3000/prescriptions](http://localhost:3000/prescriptions) |
-| Lab reports | Patients | [localhost:3000/lab-reports](http://localhost:3000/lab-reports) |
-| Doctor dashboard | Doctors | [localhost:3000/dashboard](http://localhost:3000/dashboard) |
-| Add lab reports | Doctors | [localhost:3000/lab](http://localhost:3000/lab) |
-| Admin dashboard | Hospital admins | [localhost:3000/admin](http://localhost:3000/admin) |
-| Add a doctor | Hospital admins | [localhost:3000/admin/doctors/new](http://localhost:3000/admin/doctors/new) |
-| Database check | Developers | [localhost:3000/api/health](http://localhost:3000/api/health) |
+| Page | Link |
+|---|---|
+| Home | [localhost:3000/](http://localhost:3000/) |
+| Change password | [localhost:3000/account/password](http://localhost:3000/account/password) |
+| Admin dashboard | [localhost:3000/admin](http://localhost:3000/admin) |
+| Activity log (admins) | [localhost:3000/admin/activity](http://localhost:3000/admin/activity) |
+| Manage doctors (admins) | [localhost:3000/admin/doctors](http://localhost:3000/admin/doctors) |
+| Add a doctor (admins) | [localhost:3000/admin/doctors/new](http://localhost:3000/admin/doctors/new) |
+| Reports with charts (admins) | [localhost:3000/admin/reports](http://localhost:3000/admin/reports) |
+| My appointments (patients) | [localhost:3000/appointments](http://localhost:3000/appointments) |
+| Working hours (doctors) | [localhost:3000/availability](http://localhost:3000/availability) |
+| Doctor dashboard | [localhost:3000/dashboard](http://localhost:3000/dashboard) |
+| Find a doctor | [localhost:3000/doctors](http://localhost:3000/doctors) |
+| Doctor profile and booking | `/doctors/[id]` |
+|  | [localhost:3000/enquiries](http://localhost:3000/enquiries) |
+|  | [localhost:3000/enquiry](http://localhost:3000/enquiry) |
+| Favourite doctors | [localhost:3000/favorites](http://localhost:3000/favorites) |
+| Hospitals directory | [localhost:3000/hospitals](http://localhost:3000/hospitals) |
+| Add lab reports (doctors) | [localhost:3000/lab](http://localhost:3000/lab) |
+| Lab report PDFs | [localhost:3000/lab-report](http://localhost:3000/lab-report) |
+| One lab report, printable | `/lab-report/[id]` |
+| Lab reports (patients) | [localhost:3000/lab-reports](http://localhost:3000/lab-reports) |
+| Sign in | [localhost:3000/login](http://localhost:3000/login) |
+|  | [localhost:3000/my-enquiries](http://localhost:3000/my-enquiries) |
+|  | `/prescription/[id]` |
+| Prescriptions (patients) | [localhost:3000/prescriptions](http://localhost:3000/prescriptions) |
+| My profile (patients) | [localhost:3000/profile](http://localhost:3000/profile) |
+|  | `/receipt/[id]` |
+|  | [localhost:3000/receipts](http://localhost:3000/receipts) |
+| Patient sign up | [localhost:3000/register](http://localhost:3000/register) |
+|  | [localhost:3000/schedule](http://localhost:3000/schedule) |
+
 ## Sample accounts
 
 Running `npx tsx prisma/seed.ts` creates these accounts for local testing. All of them use the password `Password@123`.
